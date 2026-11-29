@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Ripasso d'italiano</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout : 4 onglets, une colonne, grandes dates */
+:root{--bg:#f3f6f4;--card:#ffffff;--ink:#15261f;--muted:#53675e;--line:#cfdbd4;--green:#12704a;--on-green:#ffffff;--red:#b32d35;--soft:#e2efe8;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1915;--card:#17241f;--ink:#e7f0eb;--muted:#9db3a8;--line:#2d4138;--green:#5cc99a;--on-green:#08201a;--red:#ff8a8f;--soft:#1e382d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1915;--card:#17241f;--ink:#e7f0eb;--muted:#9db3a8;--line:#2d4138;--green:#5cc99a;--on-green:#08201a;--red:#ff8a8f;--soft:#1e382d;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(2rem,8vw,3rem)/1.05 var(--display);margin:0}
+.flag{display:flex;width:84px;height:6px;margin:12px 0}
+.flag i{flex:1}.flag i:nth-child(1){background:var(--green)}.flag i:nth-child(2){background:var(--card)}.flag i:nth-child(3){background:var(--red)}
+h2{font:800 1.5rem/1.2 var(--display);margin:24px 0 8px}
+h3{font:600 1.15rem/1.25 var(--display);margin:22px 0 8px;color:var(--green)}
+p{margin:6px 0}.muted{color:var(--muted)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding-block:10px;z-index:11;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:600 1rem var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;min-width:0}
+button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+nav button[aria-selected="true"]{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.toggle{padding:8px 14px;margin-top:14px}
+.list{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;text-align:left;width:100%;font-weight:400;padding:10px 12px}
+.row>span{min-width:0;overflow-wrap:anywhere}
+.it{font-weight:700}
+.syn{display:block;font-weight:400;color:var(--green)}
+.fr{color:var(--muted)}
+.row.s{grid-template-columns:1fr;gap:4px}.row.s .it{font-weight:600}
+.row.date{grid-template-columns:5.5rem 1fr}
+.date b{font:800 1.5rem/1.1 var(--display);color:var(--red)}
+.date .it,.date .fr{display:block}
+.hide .row:not(.open) .fr{visibility:hidden}
+.def{background:var(--soft);border:2px solid var(--green);border-radius:8px;padding:14px}
+.def p:first-child{font:600 1.25rem/1.35 var(--display)}
+nav button{flex:1 1 auto;padding-inline:12px}
+.modes,.choices{display:grid;gap:8px;margin:14px 0}
+.modes button,.choices button{text-align:left;padding:11px 13px}
+.choices button.ok{background:var(--soft);border:2px solid var(--green)}
+.choices button.ko{border:2px solid var(--red);color:var(--red)}
+.choices button:disabled{cursor:default}
+.choices button.ok:disabled{color:var(--ink)}
+.q{font:600 1.3rem/1.3 var(--display)}
+.primary{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+.errors li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Ripasso d'italiano</h1>
+<div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
+<nav role="tablist" aria-label="Parties">
+<button role="tab" data-t="date">Date</button>
+<button role="tab" data-t="cibo">Cibo</button>
+<button role="tab" data-t="manifesto">Manifesto</button>
+<button role="tab" data-t="film">Film</button>
+<button role="tab" data-t="pagina228">Pag. 228</button>
+<button role="tab" data-t="quiz">Quiz</button>
+</nav>
+<button class="toggle" id="toggle">Cacher le français</button>
+<main>
+<section id="date">
+<h2>Le date del fascismo</h2>
+<div data-list="dates"></div>
+</section>
+
+<section id="cibo">
+<h2>Il cibo</h2>
+<div data-list="cibo"></div>
+</section>
+
+<section id="manifesto">
+<h2>Il Manifesto della razza</h2>
+<div class="def">
+<p lang="it">Il Manifesto della razza è un testo razzista e antisemita pubblicato nel 1938, sotto il fascismo.</p>
+<p class="fr">Le Manifeste de la race est un texte raciste et antisémite publié en 1938, sous le fascisme.</p>
+</div>
+<h3>Che cosa dice?</h3>
+<div data-list="dice"></div>
+<h3>Perché e con quali conseguenze?</h3>
+<div data-list="perche"></div>
+<h3>L'immagine</h3>
+<div data-list="image"></div>
+</section>
+
+<section id="film">
+<h2>Il film: Le assaggiatrici</h2>
+<p class="muted">En français : <i>Les Goûteuses d'Hitler</i>.</p>
+<div data-list="film"></div>
+</section>
+
+<section id="pagina228">
+<h2>Vocabolario della pagina 228</h2>
+<p class="muted">Les verbes sont à l'infinitif.</p>
+<div data-list="p228"></div>
+</section>
+
+<section id="quiz">
+<h2>Quiz</h2>
+<div id="game" aria-live="polite"></div>
+</section>
+</main>
+</div>
+<script>
+const D={
+dates:[["",[
+["L'inizio del fascismo con la marcia su Roma.","Début du fascisme avec la marche sur Rome.","1922"],
+["Le leggi fascistissime, di estrema violenza: la vera dittatura di Mussolini.","Les lois « fascistissimes », d'une extrême violence : la vraie dictature de Mussolini.","1925/26"],
+["Mussolini pubblica il Manifesto della razza.","Mussolini publie le Manifeste de la race.","1938"]]]],
+film:[["",[
+["Il film è ispirato alla storia vera di Margot Wölk.","Le film est inspiré de l'histoire vraie de Margot Wölk."],
+["Il regista è Silvio Soldini.","Le réalisateur est Silvio Soldini."],
+["La scrittrice del romanzo è Rosella Postorino.","L'autrice du roman est Rosella Postorino."]]]],
+dice:[["",[
+["Gli italiani sono « ariani ».","Les Italiens sont « aryens »."],
+["Gli ebrei non appartengono alla razza italiana.","Les juifs n'appartiennent pas à la race italienne."],
+["Si oppone ai matrimoni misti.","Il s'oppose aux mariages mixtes."]]]],
+perche:[["",[
+["Mussolini si avvicina alla Germania nazista di Hitler.","Mussolini se rapproche de l'Allemagne nazie de Hitler."],
+["Il Manifesto prepara le leggi razziali contro gli ebrei.","Le Manifeste prépare les lois raciales contre les juifs."],
+["Nel settembre 1938 gli alunni e gli insegnanti ebrei sono esclusi dalle scuole.","En septembre 1938, les élèves et les enseignants juifs sont exclus des écoles."],
+["Queste teorie non hanno nessun valore scientifico.","Ces théories n'ont aucune valeur scientifique."]]]],
+image:[["",[
+["Sul manifesto vediamo un uomo di colore, un ebreo e un italiano.","Sur l'affiche, on voit un homme noir, un juif et un Italien."],
+["Una spada separa l'italiano dagli altri due.","Une épée sépare l'Italien des deux autres."],
+["La spada è il simbolo dell'Impero romano.","L'épée est le symbole de l'Empire romain."],
+["Mussolini voleva portare l'Italia allo stesso potere degli antichi imperatori romani.","Mussolini voulait donner à l'Italie la même puissance que celle des anciens empereurs romains."]]]],
+cibo:[
+["I pasti",[["la colazione","le petit-déjeuner"],["il pranzo","le repas du midi"],["la cena","le dîner"],["il pasto","le repas"],["la mensa","la cantine"]]],
+["A tavola",[["apparecchiare","mettre la table"],["la tovaglia","la nappe"],["il piatto","l'assiette, le plat"],["le portate","les plats servis au repas","i piatti"],["buon appetito","bon appétit"]]],
+["Gli alimenti",[["il cibo","la nourriture"],["l'uovo","l'œuf"],["il fagiolino","le haricot vert"],["i peperoni","les poivrons"],["i piselli","les petits pois"],["il riso","le riz"],["il burro fuso","le beurre fondu"],["lo strudel di mele","le strudel aux pommes"]]],
+["La fame e mangiare",[["la fame","la faim"],["affamato","affamé"],["mangiare (si mangia)","manger (on mange)"],["Mangiate!","Mangez !"],["strozzarsi (mi strozzavo)","s'étouffer (je m'étouffais)"],["la bocca piena","la bouche pleine"],["il boccone","la bouchée"],["traboccare","déborder"],["sazio","rassasié"],["la digestione","la digestion"]]],
+["Aussi soulignés",[["Seduta!","Assise !"],["Piantala!","Arrête ça !","Smettila!"]]]],
+p228:[
+["Le corps et les objets",[["la scrivania","le bureau (meuble)"],["il colletto","le col"],["il dorso","le dos (de la main)"],["le nocche","les jointures des doigts"],["gli avambracci","les avant-bras"],["il fienile","la grange"],["il letto","le lit"],["il muro","le mur"],["le palpebre","les paupières"]]],
+["Les personnes et l'histoire",[["l'ebrea","la juive"],["la clandestina","la clandestine"],["le assaggiatrici","les goûteuses"],["il cibo","la nourriture"],["il ghigno","le rictus, le ricanement"]]],
+["Les verbes",[["scappare","s'enfuir"],["sfuggire","échapper"],["aiutare","aider"],["nascondersi","se cacher"],["ingannare","tromper"],["sbagliarsi","se tromper"]]],
+["Les expressions",[["neanche","même pas"],["Ti prego","je t'en prie"],["prendere per i fondelli","se payer la tête de quelqu'un (familier)"],["indietro","en arrière"]]]]
+};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+document.querySelectorAll('[data-list]').forEach(box=>{
+  const key=box.dataset.list,pair=key==='cibo'||key==='p228';
+  D[key].forEach(([title,items])=>{
+    if(title)box.append(el('h3','',title));
+    const l=el('div','list');
+    items.forEach(([it,fr,extra])=>{
+      const r=el('button',key==='dates'?'row date':pair?'row':'row s'),a=el('span','it',it),f=el('span','fr',fr);
+      a.lang='it';
+      if(key==='dates'){const t=el('span');t.append(a,f);r.append(el('b','',extra),t)}
+      else{if(extra)a.append(el('span','syn','= '+extra));r.append(a,f)}
+      r.onclick=()=>r.classList.toggle('open');l.append(r);
+    });
+    box.append(l);
+  });
+});
+const main=document.querySelector('main'),toggle=document.getElementById('toggle');
+toggle.onclick=()=>{
+  const h=main.classList.toggle('hide');
+  main.querySelectorAll('.open').forEach(r=>r.classList.remove('open'));
+  toggle.textContent=h?'Montrer le français':'Cacher le français';
+};
+/* Questions : [question, bonne réponse, fausse 1, fausse 2] */
+const COURS=[
+["Quando inizia il fascismo?","Nel 1922","Nel 1938","Nel 1925"],
+["Con quale evento inizia il fascismo?","La marcia su Roma","Il patto d'acciaio","Il Manifesto della razza"],
+["Che cosa succede nel 1922?","La marcia su Roma","Le leggi fascistissime","La pubblicazione del Manifesto della razza"],
+["Quando ci sono le leggi fascistissime?","Nel 1925/26","Nel 1922","Nel 1938"],
+["Che cosa sono le leggi fascistissime?","Leggi di estrema violenza che segnano la vera dittatura","Leggi che danno più libertà agli italiani","Leggi che mettono fine al fascismo"],
+["Chi è il dittatore dell'Italia fascista?","Benito Mussolini","Adolf Hitler","Giacomo Matteotti"],
+["Che cosa succede nel 1925/26?","Le leggi fascistissime","La marcia su Roma","La pubblicazione del Manifesto della razza"],
+["Che cosa succede nel 1938?","Mussolini pubblica il Manifesto della razza","La marcia su Roma","Le leggi fascistissime"],
+];
+const MANIFESTO=[
+["Quando è pubblicato il Manifesto della razza?","Nel 1938","Nel 1922","Nel 1925"],
+["Che cos'è il Manifesto della razza?","Un testo razzista e antisemita","Un testo per l'uguaglianza","Un trattato di pace"],
+["Secondo il Manifesto, gli italiani sono...","« ariani »","uguali a tutti i popoli","stranieri"],
+["Che cosa dice il Manifesto degli ebrei?","Non appartengono alla razza italiana","Sono italiani come gli altri","Devono governare l'Italia"],
+["Che cosa dice dei matrimoni misti?","Si oppone","Li incoraggia","Non è contrario"],
+["Che cosa prepara il Manifesto?","Le leggi razziali","La marcia su Roma","La fine della dittatura"],
+["Che cosa succede nelle scuole nel settembre 1938?","Alunni e insegnanti ebrei sono esclusi","Tutti possono studiare gratis","Le scuole accolgono più ebrei"],
+["Queste teorie hanno un valore scientifico?","No, nessuno","Sì, sono dimostrate","Sì, ma solo in parte"],
+["Chi vediamo sul manifesto?","Un uomo di colore, un ebreo e un italiano","Mussolini, Hitler e il re","Tre soldati romani"],
+["Che cosa separa l'italiano dagli altri due?","Una spada","Un muro","Una bandiera"],
+["Di che cosa è il simbolo la spada?","Dell'Impero romano","Della Chiesa","Della Germania"],
+["Che cosa voleva Mussolini?","Dare all'Italia il potere degli antichi imperatori romani","Dividere l'Italia in due","Rinunciare a ogni potere"]];
+const FILM=[
+["Come si intitola il film?","Le assaggiatrici","La vita è bella","La difesa della razza"],
+["Alla storia vera di chi è ispirato il film?","Margot Wölk","Rosella Postorino","Elfriede Kuhn"],
+["Chi è il regista del film?","Silvio Soldini","Roberto Benigni","Federico Fellini"],
+["Chi è la scrittrice del romanzo?","Rosella Postorino","Margot Wölk","Elena Ferrante"]];
+const OPEN_F=[
+["Presenta il film.","Il film Le assaggiatrici è ispirato alla storia vera di Margot Wölk. Il regista è Silvio Soldini. La scrittrice del romanzo è Rosella Postorino."]];
+/* Questions à rédiger : [question, réponse modèle] */
+const OPEN_C=[
+["Scrivi le tre date principali e che cosa succede.","1922: la marcia su Roma, inizio del fascismo. 1925/26: le leggi fascistissime, la vera dittatura di Mussolini. 1938: il Manifesto della razza."],
+["Come inizia il fascismo e come diventa una dittatura?","Il fascismo inizia nel 1922 con la marcia su Roma. Nel 1925/26 le leggi fascistissime, di estrema violenza, segnano la vera dittatura di Mussolini."]];
+const OPEN_M=[
+["Spiega il Manifesto della razza.","È un testo razzista e antisemita del 1938. Afferma che gli italiani sono « ariani » e che gli ebrei non appartengono alla razza italiana. Prepara le leggi razziali. Queste teorie non hanno nessun valore scientifico."],
+["Descrivi l'immagine e spiega il simbolo della spada.","Vediamo un uomo di colore, un ebreo e un italiano. Una spada separa l'italiano dagli altri due. La spada è il simbolo dell'Impero romano: Mussolini voleva portare l'Italia allo stesso potere degli antichi imperatori."]];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mc=list=>list.map(([q,good,...bad])=>({q,good,bad}));
+const open=list=>list.map(([q,model])=>({q,model}));
+const others=(values,good)=>mix([...new Set(values)].filter(v=>v!==good)).slice(0,2);
+function words(key){
+  const all=D[key].flatMap(g=>g[1]);
+  return all.map(([it,fr],i)=>i%2
+    ?{q:"Comment dit-on « "+fr+" » en italien ?",good:it,bad:others(all.map(x=>x[0]),it)}
+    :{q:"Que veut dire « "+it+" » ?",good:fr,bad:others(all.map(x=>x[1]),fr)});
+}
+function synonyms(){
+  const all=D.cibo.flatMap(g=>g[1]).filter(x=>x[2]);
+  return all.map(([it,,s])=>({q:"Quel est le synonyme (ou l'expression proche) de « "+it+" » ?",good:s,bad:others(D.cibo.flatMap(g=>g[1]).map(x=>x[0]).filter(w=>w!==it&&w!=="il piatto"),s)}));
+}
+const pick=(a,n)=>mix(a).slice(0,n);
+const modes=[
+["Éval blanche",()=>[...pick(mc(COURS),7),...pick(mc(MANIFESTO),5),...pick(mc(FILM),3),...pick(words('cibo'),6),...pick(synonyms(),3),...pick(words('p228'),6),...pick(open(OPEN_C),2),...pick(open(OPEN_M),1)]],
+["Dates",()=>[...mix(mc(COURS)),...open(OPEN_C)]],
+["Manifesto",()=>[...mix(mc(MANIFESTO)),...open(OPEN_M)]],
+["Film",()=>[...mix(mc(FILM)),...open(OPEN_F)]],
+["Cibo",()=>mix([...words('cibo'),...synonyms()])],
+["Page 228",()=>mix(words('p228'))],
+["Tout réviser",()=>[...mix([...mc(COURS),...mc(MANIFESTO),...mc(FILM),...words('cibo'),...synonyms(),...words('p228')]),...open([...OPEN_C,...OPEN_M,...OPEN_F])]]];
+const game=document.getElementById('game');
+const button=(text,fn,cls)=>{const b=el('button',cls,text);b.onclick=fn;return b};
+function menu(){
+  game.textContent='';
+  const box=el('div','modes');
+  modes.forEach(([name,make])=>box.append(button(name+" ("+make().length+" questions)",()=>run(make()))));
+  game.append(el('p','muted',"Choisis un quiz. L'éval blanche mélange tout et change à chaque essai."),box);
+}
+function run(qs){
+  let i=0,score=0;const wrong=[];
+  const next=()=>{i++;show()};
+  const label=()=>i+1<qs.length?'Question suivante':'Voir mon score';
+  function show(){
+    game.textContent='';scrollTo(0,0);
+    if(i>=qs.length){
+      game.append(el('p','q','Score : '+score+' / '+qs.length+' (soit '+(Math.round(score/qs.length*40)/2)+' / 20)'));
+      const actions=el('div','actions');
+      if(wrong.length){
+        actions.append(button('Refaire mes erreurs',()=>run(mix(wrong)),'primary'));
+        const ul=el('ul','errors');
+        wrong.forEach(x=>{const li=el('li');li.append(el('div','it',x.q),el('div','',x.good||x.model));ul.append(li)});
+        game.append(el('h3','','À revoir'),ul);
+      }else game.append(el('p','','Tout juste, bravo !'));
+      actions.append(button('Choisir un autre quiz',menu));game.append(actions);return;
+    }
+    const x=qs[i];
+    game.append(el('p','muted','Question '+(i+1)+' sur '+qs.length),el('p','q',x.q));
+    const after=el('div');
+    if(x.model){
+      const t=el('textarea');t.id='reponse';t.rows=5;t.placeholder='Écris ta réponse en italien';t.setAttribute('aria-label','Ta réponse');
+      const reveal=button('Voir la réponse',()=>{
+        reveal.hidden=true;
+        const actions=el('div','actions');
+        actions.append(button("J'avais bon",()=>{score++;next()},'primary'),button('À revoir',()=>{wrong.push(x);next()}));
+        const m=el('div','def');m.append(el('div','',x.model));
+        after.append(m,el('p','muted','Compare avec ta réponse, puis note-toi.'),actions);
+      },'primary');
+      game.append(t,el('div','actions'),after);game.querySelector('.actions').append(reveal);
+    }else{
+      const box=el('div','choices');
+      mix([x.good,...x.bad]).forEach(c=>box.append(button(c,e=>{
+        [...box.children].forEach(b=>{b.disabled=true;if(b.textContent===x.good)b.classList.add('ok')});
+        if(c===x.good)score++;else{wrong.push(x);e.currentTarget.classList.add('ko')}
+        after.append(el('p','',c===x.good?'Juste !':'Faux. La bonne réponse est encadrée en vert.'),button(label(),next,'primary'));
+      })));
+      game.append(box,after,button('Arrêter le quiz',menu,'toggle'));
+    }
+  }
+  show();
+}
+menu();
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function go(){
+  const id=tabs.some(t=>t.dataset.t===location.hash.slice(1))?location.hash.slice(1):'date';
+  tabs.forEach(t=>{const on=t.dataset.t===id;t.setAttribute('aria-selected',on);document.getElementById(t.dataset.t).hidden=!on});
+  toggle.hidden=id==='quiz';
+}
+tabs.forEach(t=>t.onclick=()=>{location.hash=t.dataset.t;go();scrollTo(0,0)});
+addEventListener('hashchange',go);go();
+</script>
+
+</body>
+</html>
